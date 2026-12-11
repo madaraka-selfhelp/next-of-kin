@@ -50,6 +50,7 @@ body.t-c{--g:#111111;--head:#111111;--stripe:#111111;--hsub:#C9C9C9;--bg:#F4F4F4
 .spin.dk{border-color:var(--cl);border-top-color:var(--g)}
 @keyframes sp{to{transform:rotate(360deg)}}
 .btn[disabled]{opacity:.75;cursor:progress}
+.refbox{width:100%;background:var(--gl);border:1px solid var(--vline);border-radius:6px;padding:14px}.refbox .rl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.refbox .rv{font-size:26px;font-weight:700;color:var(--g);margin-top:2px}
 </style>
 </head>
 <body class="t-a ent">
@@ -173,7 +174,8 @@ input.bad,select.bad,.chk.bad{border-color:var(--red)}input.good{border-color:va
 <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17402B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h2 id="thanks"></h2>
 <p id="doneMsg" style="font-size:15px;color:#3E4B42"></p>
-<p style="font-size:13px;color:var(--mut)">Need to change something later? Open the form again and enter your membership number and the phone number you used today. Your saved details will appear for you to update.</p>
+<div id="refBox" class="refbox" hidden><div class="rl">Your reference</div><div class="rv" id="refNo"></div></div>
+<p style="font-size:13px;color:var(--mut)">Keep this reference for your records. Need to change something later? Open the form again and enter your membership number and the phone number you used today. Your saved details will appear for you to update.</p>
 <button type="button" class="btn ghost" id="again">Fill in for another member</button>
 </section>
 </div>
@@ -355,6 +357,7 @@ $('form').addEventListener('submit', async e => {
       return;
     }
     $('thanks').textContent = 'Thank you, ' + r.firstName;
+    $('refNo').textContent = r.reference || ''; show($('refBox'), !!r.reference);
     $('doneMsg').textContent = r.updated ? 'Your next of kin details have been updated.' : 'Your next of kin details have been saved.';
     show($('form'), false); show($('done'), true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
