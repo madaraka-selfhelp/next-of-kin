@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230B2545%27/%3E%3Cpath d=%27M9 16.5l4.5 4.5L23 11.5%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>Next of kin registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy, plain words for members on their phones
+   IDEA: a paper registration card, one section at a time
+   PICTURE: the form itself, in one column
+   COLOUR and TYPE: deep green header, pale green ground, white cards; Space Grotesk titles, Inter body
+   LAYOUT: one column, max 480px, centred on wider screens */
+:root{color-scheme:light;--g:#17402B;--g2:#2A5A3D;--gl:#E3ECE5;--bg:#EEF2EC;--ink:#17201A;--mut:#56645A;--line:#C3CCC4;--red:#A8322A;--ok:#2F7A4D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--head:var(--g);--stripe:transparent;--hsub:#D6E4D9;--ring:rgba(23,64,43,.15);--vline:transparent}
+body.t-a{--g:#0B2545;--head:#0B2545;--stripe:#3E6EB4;--hsub:#C6D3E6;--bg:#F3F5F8;--ink:#0F172A;--mut:#5B6473;--line:#C4CBD6;--cl:#DDE2E9;--gl:#EEF3FA;--vline:#D3DEEE;--g2:#1E3A6E;--ok:#2E6B4F;--ring:rgba(37,99,235,.18);--focus:#2563EB}
+body.t-b{--g:#0F766E;--head:#1E2A32;--stripe:#0F766E;--hsub:#C9D2D6;--bg:#F3F5F5;--ink:#16202A;--mut:#58646B;--line:#C5CDD0;--cl:#DCE2E3;--gl:#EAF4F3;--vline:#CDE5E2;--g2:#0B5C56;--ok:#0F766E;--ring:rgba(15,118,110,.18);--focus:#0F766E}
+body.t-c{--g:#111111;--head:#111111;--stripe:#111111;--hsub:#C9C9C9;--bg:#F4F4F4;--ink:#111111;--mut:#5C5C5C;--line:#C4C4C4;--cl:#DEDEDE;--gl:#F2F2F2;--vline:#DADADA;--g2:#222222;--ok:#111111;--ring:rgba(17,17,17,.15);--focus:#111111}
+.ent h1,.ent h2{font-family:Inter,system-ui,sans-serif}
+.ent header{background:var(--head);padding:18px 20px 22px;border-bottom:3px solid var(--stripe)}
+.ent .logo{display:none}.ent .gname{font-size:15px;letter-spacing:.01em;text-transform:none;color:#fff}
+.ent header h1{font-size:22px;line-height:1.25;margin:14px 0 4px}.ent header p{font-size:14px;color:var(--hsub)}
+.ent .wrap{margin-top:0;padding-top:16px;gap:12px}
+.ent .card{border-radius:8px;border:1px solid var(--cl);box-shadow:none;padding:18px 16px 4px}
+.ent .num{display:none}.ent .head{display:block;margin-bottom:16px}
+.ent .head h2{font-size:17px;padding-bottom:12px;border-bottom:1px solid var(--cl)}.ent .head .sub{margin-top:8px}
+.step{display:none;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}.ent .step{display:block}
+.ent .pill{display:none}
+.ent input[type=text],.ent input[type=tel],.ent select{height:48px;border-width:1px;border-radius:6px}
+.ent input:focus,.ent select:focus{border-color:var(--focus);box-shadow:0 0 0 3px var(--ring)}
+.ent .mem{border-radius:6px;border:1px solid var(--vline);padding:10px 12px}
+.ent .mem svg{stroke:var(--g2)}.ent .av{width:36px;height:36px;font-size:13px}
+.ent .ver,.ent .info,.ent .chk{border-radius:6px}.ent .info{border:1px solid var(--vline);background:var(--gl);color:var(--g2)}.ent .info svg{stroke:var(--g2)}
+.ent .btn{border-radius:6px;box-shadow:none;font-weight:600;height:52px}.ent .btn.sm{height:46px}
+.ent .done .tick{background:var(--gl)}.ent .done .tick svg{stroke:var(--g)}
+.sw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.sw button{font:inherit;font-size:13px;font-weight:600;height:32px;padding:0 12px;border-radius:999px;border:1px solid #D9C48E;background:#fff;color:#5E4105;cursor:pointer}
+.sw button[aria-pressed=true]{background:#5E4105;border-color:#5E4105;color:#fff}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:6px;background:#FDECEC;border:1px solid #F3C7C3;color:#8A1C14;font-size:14px;line-height:1.45}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:sp .7s linear infinite}
+.spin.dk{border-color:var(--cl);border-top-color:var(--g)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.btn[disabled]{opacity:.75;cursor:progress}
+</style>
+</head>
+<body class="t-a ent">
+<style>
+header{background:var(--g);color:#fff;padding:26px 22px 78px}
+.hin,.wrap{max-width:480px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.gname{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#CFE0D3}
+header h1{margin:22px 0 8px;font-size:30px;line-height:1.1}
+header p{margin:0;font-size:15px;color:#D6E4D9}
+</style>
+
+<header><div class="hin">
+<div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 14.3c2.6-.4 4.8 1.1 5.4 4.7"/></svg></div><div class="gname">Madaraka Selfhelp Group</div></div>
+<h1>Next of kin registration</h1>
+<p>Takes about 3 minutes. Your details are kept securely by the group for official and emergency use only.</p>
+</div></header>
+
+<style>
+.wrap{margin-top:-54px;padding:0 14px 40px;display:flex;flex-direction:column;gap:14px;position:relative}
+.card{background:#fff;border-radius:16px;padding:22px 18px 6px;box-shadow:0 1px 2px rgba(23,64,43,.06),0 8px 24px rgba(23,64,43,.07)}
+.head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.num{width:32px;height:32px;border-radius:10px;background:var(--gl);color:var(--g);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.head h2{margin:0;font-size:18px;line-height:1.3}
+.head .sub{font-size:13px;line-height:1.45;color:var(--mut)}
+.pill{font-size:11px;font-weight:600;color:var(--mut);background:var(--bg);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;font-family:Inter,sans-serif}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+label{font-size:14px;font-weight:600}
+.req{color:var(--red)}.opt{color:var(--mut);font-weight:500;font-size:12px}
+input[type=text],input[type=tel],select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#8A958C}
+input:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px rgba(23,64,43,.15)}
+input.bad,select.bad,.chk.bad{border-color:var(--red)}input.good{border-color:var(--ok)}
+.selw{position:relative}.selw select{padding-right:40px}.selw svg{position:absolute;right:14px;top:16px;pointer-events:none}
+.err{font-size:13px;line-height:1.45;color:var(--red);font-weight:500}
+.mem{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--gl);margin-top:4px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.mem .k{font-size:12px;font-weight:600;color:var(--g2)}.mem .n{font-size:16px;font-weight:700}
+.ver{border:1.5px solid #EAD9AA;background:#FBF1DC;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ver p{margin:0;font-size:14px;line-height:1.45;color:#5E4105}
+.info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1.5px solid #B9CFBF;font-size:14px;line-height:1.45;color:#23452F;margin-top:4px}
+.btn{height:56px;border:0;border-radius:14px;background:var(--g);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(23,64,43,.25);width:100%}
+.btn.sm{height:48px;font-size:15px;border-radius:12px;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g);box-shadow:none;height:52px;font-size:15px}
+.btn:focus-visible{outline:3px solid #8FB59B;outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px;font-weight:400;line-height:1.5}
+.chk input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--g)}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--mut);padding:0 4px}
+.done{text-align:center;padding:36px 22px 28px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.done h2{margin:0;font-size:24px}.done p{margin:0}
+.tick{width:68px;height:68px;border-radius:50%;background:var(--gl);display:grid;place-items:center}
+[hidden]{display:none!important}
+</style>
+<div class="wrap">
+<form id="form" novalidate>
+<div style="display:flex;flex-direction:column;gap:14px">
+
+<section class="card">
+<div class="head" style="align-items:center"><div class="num">1</div><div><div class="step">Step 1 of 4</div><h2>Your details</h2><div class="sub">We'll confirm you're a registered member</div></div></div>
+<div class="f">
+<label for="mno">Membership number <span class="req">*</span></label>
+<input id="mno" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="e.g. 045">
+<div id="mnoHint" style="font-size:13px;color:var(--mut)">Your name will appear when you tap the next box.</div>
+<div id="mnoBusy" style="font-size:13px;color:var(--mut)" hidden><span class="spin dk"></span>Checking your number...</div>
+<div id="memCard" class="mem" hidden><div class="av" id="ini"></div><div style="flex:1"><div class="k">Member verified</div><div class="n" id="mname"></div></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17402B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div id="verBox" class="ver" hidden>
+<p><strong>You've registered before.</strong> To see and update your saved details, enter the phone number you used last time.</p>
+<div class="f" style="margin:0"><label for="vphone" style="font-size:13px">Phone number on file</label><input id="vphone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="07XXXXXXXX"></div>
+<div id="verErr" class="err" hidden>That number doesn't match our records. Please contact the group secretary to update your details.</div>
+<button type="button" class="btn sm" id="verBtn">Show my details</button>
+</div>
+<div id="verified" class="info" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23452F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Showing the details you saved on <span id="savedOn"></span>. Change anything that's out of date, then tap <strong>Update details</strong>.</span></div>
+<div id="inact" class="err" hidden>This membership is not active, so this form can't be used. Please contact the group secretary.</div>
+<div id="nf" class="err" hidden>We can't find this membership number. Check it and try again, or contact the group secretary.</div>
+<div id="mnoEmpty" class="err" hidden>Enter your membership number.</div>
+</div>
+<div class="rest">
+<div class="f"><label for="mphone">Your phone number <span class="req">*</span></label><input id="mphone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="07XXXXXXXX" data-phone><div class="err" hidden>Enter 10 digits starting with 0, e.g. 0712345678.</div></div>
+<div class="f"><label for="marea">Your area / location <span class="opt">Optional</span></label><input id="marea" type="text" placeholder="Town, estate or village"></div>
+</div>
+</section>
+
+<div class="rest" style="display:flex;flex-direction:column;gap:14px">
+<section class="card">
+<div class="head" style="align-items:center"><div class="num">2</div><div><div class="step">Step 2 of 4</div><h2>Primary next of kin</h2><div class="sub">The first person we contact</div></div></div>
+<div class="f"><label for="n1name">Full name <span class="req">*</span></label><input id="n1name" type="text" autocomplete="off" placeholder="Enter full name" data-req><div class="err" hidden>Enter their full name.</div></div>
+<div class="f"><label for="rel1">Relationship to you <span class="req">*</span></label><div class="selw"><select id="rel1" data-req></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56645A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="err" hidden>Select a relationship.</div></div>
+<div class="f" id="rel1oW" hidden><label for="rel1o">Please specify <span class="req">*</span></label><input id="rel1o" type="text" placeholder="e.g. Guardian, cousin"><div class="err" hidden>Describe the relationship.</div></div>
+<div class="f"><label for="n1phone">Phone number <span class="req">*</span></label><input id="n1phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="07XXXXXXXX" data-phone><div class="err" hidden>Enter 10 digits starting with 0, e.g. 0712345678.</div></div>
+<div class="f"><label for="n1alt">Alternative phone number <span class="opt">Optional</span></label><input id="n1alt" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="07XXXXXXXX" data-phone data-optional><div class="err" hidden>Enter 10 digits starting with 0, e.g. 0712345678.</div></div>
+</section>
+
+<section class="card">
+<div class="head"><div class="num">3</div><div style="flex:1"><div class="step">Step 3 of 4 (optional)</div><h2>Secondary next of kin<span class="pill">Optional</span></h2><div class="sub">Someone we can call if your primary next of kin can't be reached</div></div></div>
+<label class="chk" for="add2" style="margin-bottom:16px"><input id="add2" type="checkbox"><span><strong>Add a secondary next of kin</strong></span></label>
+<div id="sec2" hidden>
+<div class="f"><label for="n2name">Full name <span class="req">*</span></label><input id="n2name" type="text" autocomplete="off" placeholder="Enter full name"><div class="err" hidden>Enter their full name.</div></div>
+<div class="f"><label for="rel2">Relationship to you <span class="req">*</span></label><div class="selw"><select id="rel2"></select><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56645A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="err" hidden>Select a relationship.</div></div>
+<div class="f" id="rel2oW" hidden><label for="rel2o">Please specify <span class="req">*</span></label><input id="rel2o" type="text" placeholder="e.g. Guardian, cousin"><div class="err" hidden>Describe the relationship.</div></div>
+<div class="f"><label for="n2phone">Phone number <span class="req">*</span></label><input id="n2phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="07XXXXXXXX"><div class="err" hidden>Enter 10 digits starting with 0, e.g. 0712345678.</div></div>
+</div>
+</section>
+
+<section class="card" style="padding-bottom:22px">
+<div class="head" style="align-items:center;margin-bottom:16px"><div class="num">4</div><div><div class="step">Step 4 of 4</div><h2>Declaration</h2></div></div>
+<label class="chk" id="chkL" for="agree"><input id="agree" type="checkbox"><span>I confirm the information is accurate and that the people named above know their contact details are being shared with Madaraka Selfhelp Group.</span></label>
+<div id="agreeErr" class="err" style="margin-top:8px" hidden>Please tick the box to confirm.</div>
+</section>
+
+<div style="display:flex;flex-direction:column;gap:12px;padding-top:4px">
+<div id="banner" class="banner" role="alert" hidden></div>
+<button type="submit" class="btn" id="sub">Submit details</button>
+<div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#56645A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Only the group's designated officer can see these details.</span></div>
+</div>
+</div>
+</div>
+</form>
+
+<section class="card done" id="done" hidden>
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17402B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 id="thanks"></h2>
+<p id="doneMsg" style="font-size:15px;color:#3E4B42"></p>
+<p style="font-size:13px;color:var(--mut)">Need to change something later? Open the form again and enter your membership number and the phone number you used today. Your saved details will appear for you to update.</p>
+<button type="button" class="btn ghost" id="again">Fill in for another member</button>
+</section>
+</div>
+
+<script>
+{
+const RELS = ['Spouse', 'Parent', 'Child', 'Sibling', 'Other relative', 'Friend', 'Other'];
+const $ = id => document.getElementById(id);
+const opts = '<option value="">Select relationship</option>' + RELS.map(r => '<option>' + r + '</option>').join('');
+$('rel1').innerHTML = opts; $('rel2').innerHTML = opts;
+
+/* Server calls go to the Google Apps Script API attached to the master Google Sheet. */
+const API = 'https://script.google.com/macros/s/AKfycbz4P_Uk8xfHc9HY_qpyQ_9x_8IBsXGnkifX84Z8f_-SD-h5nyut3Sq10NsBsxd7kQJg/exec';
+async function call(fn, a, b) {
+  const body = fn === 'lookupMember' ? { action: fn, memberNo: a }
+    : fn === 'verifyReturning' ? { action: fn, memberNo: a, phone: b }
+    : { action: fn, form: a };
+  const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const r = await res.json();
+  if (r && r.error) throw new Error(r.error);
+  return r;
+}
+
+let member = null, verified = false, verifiedPhone = '', checkedNo = null, seq = 0, busy = false;
+const validPhone = v => /^0\d{9}$/.test(String(v || ''));
+const show = (el, on) => { el.hidden = !on; };
+const setRest = on => document.querySelectorAll('.rest').forEach(r => show(r, on));
+const initials = n => n.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0].toUpperCase()).slice(0, 2).join('');
+const DETAIL_IDS = ['mphone', 'marea', 'n1name', 'rel1', 'rel1o', 'n1phone', 'n1alt', 'n2name', 'rel2', 'rel2o', 'n2phone'];
+
+function errOf(el) { const f = el.closest('.f'); return f && f.querySelector('input,select') === el ? f.querySelector('.err') : null; }
+function markOk(el) { el.classList.remove('bad'); const e = errOf(el); if (e) e.hidden = true; }
+function markBad(el, msg) { el.classList.add('bad'); const e = errOf(el); if (e) { if (msg) e.textContent = msg; e.hidden = false; } }
+function clearDetails() {
+  DETAIL_IDS.forEach(id => { $(id).value = ''; markOk($(id)); });
+  show($('rel1oW'), false); show($('rel2oW'), false);
+  $('add2').checked = false; show($('sec2'), false);
+}
+function banner(msg) { $('banner').textContent = msg || ''; show($('banner'), !!msg); }
+
+function resetMemberUi() {
+  if (verified) clearDetails();
+  member = null; verified = false; verifiedPhone = ''; checkedNo = null;
+  $('vphone').value = ''; $('sub').textContent = 'Submit details';
+  $('mno').classList.remove('good', 'bad');
+  ['memCard', 'verBox', 'verified', 'nf', 'inact', 'mnoEmpty', 'verErr', 'mnoBusy'].forEach(id => show($(id), false));
+  show($('mnoHint'), true); setRest(true);
+}
+
+function render() {
+  const raw = $('mno').value.trim();
+  const needVer = !!(member && member.registered && !verified);
+  $('mno').classList.toggle('good', !!member);
+  show($('memCard'), !!member);
+  if (member) { $('mname').textContent = member.name; $('ini').textContent = initials(member.name); }
+  show($('verBox'), needVer);
+  show($('verified'), !!(member && member.registered && verified));
+  show($('mnoHint'), !raw);
+  setRest(!needVer);
+}
+
+async function check() {
+  const raw = $('mno').value.trim();
+  if (!raw || raw === checkedNo) return;
+  const my = ++seq;
+  show($('mnoHint'), false); show($('mnoBusy'), true);
+  try {
+    const r = await call('lookupMember', raw);
+    if (my !== seq) return;
+    checkedNo = raw;
+    show($('mnoBusy'), false);
+    if (r.found && r.active) {
+      member = { no: r.memberNo, name: r.name, registered: r.registered };
+      show($('nf'), false); show($('inact'), false);
+    } else {
+      member = null;
+      $('mno').classList.add('bad');
+      show($('nf'), !r.found); show($('inact'), !!(r.found && !r.active));
+    }
+    render();
+  } catch (e) {
+    if (my !== seq) return;
+    show($('mnoBusy'), false);
+    banner('We could not check your number. Please check your internet connection and try again.');
+  }
+}
+
+$('mno').addEventListener('input', () => { seq++; resetMemberUi(); banner(''); });
+$('mno').addEventListener('blur', check);
+$('mno').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('mno').blur(); } });
+
+$('verBtn').addEventListener('click', async () => {
+  const v = $('vphone').value;
+  if (!validPhone(v)) { show($('verErr'), true); $('verErr').textContent = 'Enter 10 digits starting with 0, e.g. 0712345678.'; $('vphone').classList.add('bad'); return; }
+  const btn = $('verBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Checking...';
+  try {
+    const r = await call('verifyReturning', member.no, v);
+    if (r.ok) {
+      verified = true; verifiedPhone = v;
+      const s = r.saved;
+      Object.keys(s).forEach(k => { if ($(k)) $(k).value = s[k] || ''; });
+      show($('rel1oW'), s.rel1 === 'Other'); show($('rel2oW'), s.rel2 === 'Other');
+      $('add2').checked = !!s.n2name; show($('sec2'), !!s.n2name);
+      $('savedOn').textContent = r.savedOn;
+      $('sub').textContent = 'Update details';
+      show($('verErr'), false); $('vphone').classList.remove('bad');
+      render();
+    } else {
+      $('verErr').textContent = r.message; show($('verErr'), true); $('vphone').classList.add('bad');
+    }
+  } catch (e) {
+    banner('We could not check your number. Please check your internet connection and try again.');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Show my details';
+  }
+});
+
+document.querySelectorAll('input[type=tel]').forEach(el => el.addEventListener('input', () => {
+  const after = el.value.replace(/\D/g, '').slice(0, 10);
+  if (after !== el.value) el.value = after;
+  markOk(el); if (el.id === 'vphone') { show($('verErr'), false); el.classList.remove('bad'); }
+}));
+document.querySelectorAll('input[type=text],select').forEach(el => el.addEventListener('input', () => markOk(el)));
+$('rel1').addEventListener('change', () => show($('rel1oW'), $('rel1').value === 'Other'));
+$('rel2').addEventListener('change', () => show($('rel2oW'), $('rel2').value === 'Other'));
+$('add2').addEventListener('change', () => {
+  const on = $('add2').checked; show($('sec2'), on);
+  if (!on) { ['n2name', 'rel2', 'rel2o', 'n2phone'].forEach(id => { $(id).value = ''; markOk($(id)); }); show($('rel2oW'), false); }
+  else $('n2name').focus();
+});
+$('agree').addEventListener('change', () => { $('chkL').classList.remove('bad'); show($('agreeErr'), false); });
+
+function clientErrors() {
+  const bad = [];
+  if (!member) {
+    $('mno').classList.add('bad');
+    if (!$('mno').value.trim()) show($('mnoEmpty'), true);
+    else if ($('inact').hidden) show($('nf'), true);
+    bad.push($('mno'));
+    return bad;
+  }
+  if (member.registered && !verified) { bad.push($('vphone')); return bad; }
+  const req = (id, ok) => { if (!ok) { markBad($(id)); bad.push($(id)); } };
+  req('mphone', validPhone($('mphone').value));
+  req('n1name', $('n1name').value.trim().length >= 2);
+  req('rel1', !!$('rel1').value);
+  if ($('rel1').value === 'Other') req('rel1o', !!$('rel1o').value.trim());
+  req('n1phone', validPhone($('n1phone').value));
+  if ($('n1alt').value.trim()) req('n1alt', validPhone($('n1alt').value));
+  if ($('add2').checked) {
+    req('n2name', $('n2name').value.trim().length >= 2);
+    req('rel2', !!$('rel2').value);
+    if ($('rel2').value === 'Other') req('rel2o', !!$('rel2o').value.trim());
+    req('n2phone', validPhone($('n2phone').value));
+  }
+  if (!$('agree').checked) { $('chkL').classList.add('bad'); show($('agreeErr'), true); bad.push($('agree')); }
+  return bad;
+}
+function focusEl(el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { el.focus({ preventScroll: true }); } catch (x) {} }
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  banner('');
+  await check();
+  const bad = clientErrors();
+  if (bad.length) { focusEl(bad[0]); return; }
+  const payload = { memberNo: member.no, verifyPhone: verifiedPhone, addSecondary: $('add2').checked, declaration: $('agree').checked };
+  DETAIL_IDS.forEach(id => { payload[id] = $(id).value; });
+  const btn = $('sub'), label = btn.textContent;
+  busy = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Saving...';
+  try {
+    const r = await call('submitRegistration', payload);
+    if (!r.ok) {
+      const el = r.field && $(r.field === 'memberNo' ? 'mno' : r.field);
+      if (el && r.field !== 'agree' && r.field !== 'memberNo') { markBad(el, r.message); focusEl(el); }
+      banner(r.message);
+      return;
+    }
+    $('thanks').textContent = 'Thank you, ' + r.firstName;
+    $('doneMsg').textContent = r.updated ? 'Your next of kin details have been updated.' : 'Your next of kin details have been saved.';
+    show($('form'), false); show($('done'), true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    banner('Your details were not saved. Please check your internet connection and tap the button again.');
+  } finally {
+    busy = false; btn.disabled = false; btn.textContent = label;
+  }
+});
+
+$('again').addEventListener('click', () => {
+  $('form').reset(); verified = false; clearDetails(); resetMemberUi(); banner('');
+  $('chkL').classList.remove('bad'); show($('agreeErr'), false);
+  show($('done'), false); show($('form'), true); window.scrollTo(0, 0);
+});
+resetMemberUi();
+}
+</script>
+</body>
+</html>
